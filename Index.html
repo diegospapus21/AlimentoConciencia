@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlimentoConciencia - Información Nutricional Práctica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --primary-dark: #1B5E20;
+            --secondary: #FF9800;
+            --accent: #2196F3;
+            --text: #333;
+            --text-light: #666;
+            --background: #f8fdf8;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --radius: 10px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            font-size: 1.8rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #e68900;
+        }
+        
+        /* Secciones */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-light);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Filtros de alimentos */
+        .food-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Tarjetas de alimentos */
+        .food-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .food-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .food-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .food-content {
+            padding: 20px;
+        }
+        
+        .food-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .food-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .food-description {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .nutrition-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .tag {
+            background: #e8f5e9;
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .tag.high {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .tag.medium {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+        
+        .tag.low {
+            background: #e8f5e9;
+            color: var(--primary);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Calculadora nutricional */
+        .calculator {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .calculator-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .calculator-result {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .calculator-result h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .result-item {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .result-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        /* Comparador */
+        .comparator {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .comparator-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+        
+        .comparator-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .nutrition-facts {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .nutrition-facts th, .nutrition-facts td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .nutrition-facts th {
+            background: #f5f5f5;
+            font-weight: 600;
+        }
+        
+        /* Tips */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .tip-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .tip-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .tip-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* Nuevas secciones */
+        .category-section {
+            margin-bottom: 50px;
+        }
+        
+        .category-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+        
+        .health-benefits {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-top: 40px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .benefit-icon {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-top: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary-light);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #bdbdbd;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                box-shadow: var(--shadow);
+                padding: 20px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul li {
+                margin-left: 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .calculator-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparator {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-apple-alt"></i>
+                <span>AlimentoConciencia</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#alimentos"><i class="fas fa-utensils"></i> Alimentos</a></li>
+                    <li><a href="#calculadora"><i class="fas fa-calculator"></i> Calculadora</a></li>
+                    <li><a href="#comparador"><i class="fas fa-balance-scale"></i> Comparador</a></li>
+                    <li><a href="#tips"><i class="fas fa-lightbulb"></i> Consejos</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1>Conoce lo que comes, cuida tu salud</h1>
+            <p>Información nutricional práctica y herramientas útiles para tomar decisiones alimentarias conscientes</p>
+            <div class="search-box">
+                <input type="text" placeholder="Busca un alimento (ej: aguacate, salmón, quinoa...)">
+                <button><i class="fas fa-search"></i> Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Alimentos -->
+    <section id="alimentos">
+        <div class="container">
+            <h2 class="section-title">Base de Datos de Alimentos</h2>
+            <p class="section-subtitle">Explora nuestra amplia base de datos con información nutricional detallada de más de 50 alimentos comunes</p>
+            
+            <div class="food-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="frutas">Frutas</button>
+                <button class="filter-btn" data-filter="verduras">Verduras</button>
+                <button class="filter-btn" data-filter="proteinas">Proteínas</button>
+                <button class="filter-btn" data-filter="cereales">Cereales</button>
+                <button class="filter-btn" data-filter="lacteos">Lácteos</button>
+            </div>
+            
+            <!-- Frutas -->
+            <div class="category-section">
+                <h3 class="category-title">Frutas</h3>
+                <div class="food-cards">
+                    <!-- Aguacate -->
+                    <div class="food-card" data-category="frutas">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Aguacate</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 160 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Fruta</span>
+                            </div>
+                            <p class="food-description">Rico en grasas saludables, fibra y vitaminas. Ideal para la salud cardiovascular.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Grasas saludables</div>
+                                <div class="tag">Fibra</div>
+                                <div class="tag">Vitamina E</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Plátano -->
+                    <div class="food-card" data-category="frutas">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Plátano</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 89 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Fruta</span>
+                            </div>
+                            <p class="food-description">Excelente fuente de potasio, energía rápida y fibra digestiva.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Potasio</div>
+                                <div class="tag">Energía</div>
+                                <div class="tag">Vitamina B6</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Manzana -->
+                    <div class="food-card" data-category="frutas">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Manzana</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 52 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Fruta</span>
+                            </div>
+                            <p class="food-description">Rica en fibra, antioxidantes y vitamina C. Ideal para snacks saludables.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Fibra</div>
+                                <div class="tag">Antioxidantes</div>
+                                <div class="tag">Vitamina C</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Verduras -->
+            <div class="category-section">
+                <h3 class="category-title">Verduras</h3>
+                <div class="food-cards">
+                    <!-- Espinacas -->
+                    <div class="food-card" data-category="verduras">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1576045057995-568f588f82fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Espinacas</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 23 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Verdura</span>
+                            </div>
+                            <p class="food-description">Rica en hierro, vitaminas A, C, K y antioxidantes. Baja en calorías.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Hierro</div>
+                                <div class="tag">Vitamina K</div>
+                                <div class="tag">Antioxidantes</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Brócoli -->
+                    <div class="food-card" data-category="verduras">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Brócoli</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 34 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Verdura</span>
+                            </div>
+                            <p class="food-description">Alto en vitamina C, fibra y compuestos anticancerígenos.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Vitamina C</div>
+                                <div class="tag">Fibra</div>
+                                <div class="tag">Anticancerígeno</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Zanahoria -->
+                    <div class="food-card" data-category="verduras">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1445282768818-728615cc910a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Zanahoria</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 41 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Verdura</span>
+                            </div>
+                            <p class="food-description">Excelente fuente de vitamina A, antioxidantes y fibra.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Vitamina A</div>
+                                <div class="tag">Antioxidantes</div>
+                                <div class="tag">Fibra</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Proteínas -->
+            <div class="category-section">
+                <h3 class="category-title">Proteínas</h3>
+                <div class="food-cards">
+                    <!-- Salmón -->
+                    <div class="food-card" data-category="proteinas">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Salmón</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 208 kcal/100g</span>
+                                <span><i class="fas fa-fish"></i> Pescado</span>
+                            </div>
+                            <p class="food-description">Excelente fuente de Omega-3, proteínas y vitamina D.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Omega-3</div>
+                                <div class="tag">Proteína</div>
+                                <div class="tag">Vitamina D</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Pollo -->
+                    <div class="food-card" data-category="proteinas">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1604503468506-a8da13d82791?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Pecho de Pollo</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 165 kcal/100g</span>
+                                <span><i class="fas fa-drumstick-bite"></i> Ave</span>
+                            </div>
+                            <p class="food-description">Fuente magra de proteínas, baja en grasa y versátil en cocina.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Proteína magra</div>
+                                <div class="tag">Bajo en grasa</div>
+                                <div class="tag">Vitamina B6</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Lentejas -->
+                    <div class="food-card" data-category="proteinas">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1593006501137-7d5e84e953bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Lentejas</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 116 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Legumbre</span>
+                            </div>
+                            <p class="food-description">Ricas en proteína vegetal, fibra y hierro. Económicas y versátiles.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Proteína vegetal</div>
+                                <div class="tag">Fibra</div>
+                                <div class="tag">Hierro</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cereales -->
+            <div class="category-section">
+                <h3 class="category-title">Cereales y Granos</h3>
+                <div class="food-cards">
+                    <!-- Quinua -->
+                    <div class="food-card" data-category="cereales">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Quinua</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 120 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Cereal</span>
+                            </div>
+                            <p class="food-description">Proteína completa, sin gluten y rica en aminoácidos esenciales.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Proteína completa</div>
+                                <div class="tag">Sin gluten</div>
+                                <div class="tag">Fibra</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Avena -->
+                    <div class="food-card" data-category="cereales">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1606313564204-2c7d0c3e178e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Avena</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 389 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Cereal</span>
+                            </div>
+                            <p class="food-description">Rica en fibra soluble, ideal para controlar colesterol y azúcar.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Fibra soluble</div>
+                                <div class="tag">Energía sostenida</div>
+                                <div class="tag">Magnesio</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Arroz Integral -->
+                    <div class="food-card" data-category="cereales">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Arroz Integral</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 112 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Cereal</span>
+                            </div>
+                            <p class="food-description">Conserva el salvado, rico en fibra, vitaminas y minerales.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Fibra</div>
+                                <div class="tag">Magnesio</div>
+                                <div class="tag">Índice glucémico medio</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Lácteos -->
+            <div class="category-section">
+                <h3 class="category-title">Lácteos y Alternativas</h3>
+                <div class="food-cards">
+                    <!-- Yogur Griego -->
+                    <div class="food-card" data-category="lacteos">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1567176303286-50efc0cdd7c2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Yogur Griego</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 59 kcal/100g</span>
+                                <span><i class="fas fa-cheese"></i> Lácteo</span>
+                            </div>
+                            <p class="food-description">Alto en proteína, probióticos y bajo en lactosa.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Proteína</div>
+                                <div class="tag">Probióticos</div>
+                                <div class="tag">Calcio</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Almendras -->
+                    <div class="food-card" data-category="lacteos">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Almendras</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 579 kcal/100g</span>
+                                <span><i class="fas fa-seedling"></i> Fruto Seco</span>
+                            </div>
+                            <p class="food-description">Ricas en vitamina E, grasas saludables y magnesio.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Vitamina E</div>
+                                <div class="tag">Grasas saludables</div>
+                                <div class="tag">Magnesio</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Huevos -->
+                    <div class="food-card" data-category="proteinas">
+                        <div class="food-img" style="background-image: url('https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="food-content">
+                            <h3 class="food-title">Huevos</h3>
+                            <div class="food-meta">
+                                <span><i class="fas fa-fire"></i> 155 kcal/100g</span>
+                                <span><i class="fas fa-egg"></i> Proteína</span>
+                            </div>
+                            <p class="food-description">Proteína completa, colina y vitaminas B. Versátil en cocina.</p>
+                            <div class="nutrition-tags">
+                                <div class="tag">Proteína completa</div>
+                                <div class="tag">Colina</div>
+                                <div class="tag">Vitamina B12</div>
+                            </div>
+                            <button class="btn">Ver detalles nutricionales</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-outline" id="loadMore">Cargar más alimentos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora Nutricional -->
+    <section id="calculadora" style="background-color: #f0f7f0;">
+        <div class="container">
+            <h2 class="section-title">Calculadora Nutricional</h2>
+            <p class="section-subtitle">Calcula el valor nutricional de tus comidas y lleva un registro de tu consumo diario</p>
+            
+            <div class="calculator">
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="food-select">Alimento</label>
+                        <select id="food-select">
+                            <option value="">Selecciona un alimento</option>
+                            <option value="aguacate">Aguacate</option>
+                            <option value="platano">Plátano</option>
+                            <option value="manzana">Manzana</option>
+                            <option value="espinacas">Espinacas</option>
+                            <option value="brocoli">Brócoli</option>
+                            <option value="zanahoria">Zanahoria</option>
+                            <option value="salmon">Salmón</option>
+                            <option value="pollo">Pecho de Pollo</option>
+                            <option value="lentejas">Lentejas</option>
+                            <option value="quinua">Quinua</option>
+                            <option value="avena">Avena</option>
+                            <option value="arroz-integral">Arroz Integral</option>
+                            <option value="yogur">Yogur Griego</option>
+                            <option value="almendras">Almendras</option>
+                            <option value="huevos">Huevos</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quantity">Cantidad (gramos)</label>
+                        <input type="number" id="quantity" placeholder="Ej: 100">
+                    </div>
+                </div>
+                
+                <button class="btn" style="width: 100%;" onclick="calculateNutrition()">Calcular valor nutricional</button>
+                
+                <div class="calculator-result" id="result">
+                    <h3>Resultado nutricional</h3>
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="result-value" id="calories">0</div>
+                            <div class="result-label">Calorías</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="protein">0g</div>
+                            <div class="result-label">Proteínas</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="carbs">0g</div>
+                            <div class="result-label">Carbohidratos</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="fat">0g</div>
+                            <div class="result-label">Grasas</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="fiber">0g</div>
+                            <div class="result-label">Fibra</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="sugar">0g</div>
+                            <div class="result-label">Azúcar</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparador de Alimentos -->
+    <section id="comparador">
+        <div class="container">
+            <h2 class="section-title">Comparador de Alimentos</h2>
+            <p class="section-subtitle">Compara alimentos similares para tomar decisiones más informadas sobre tu alimentación</p>
+            
+            <div class="comparator">
+                <div class="comparator-item">
+                    <h3 class="comparator-title">Arroz Blanco</h3>
+                    <table class="nutrition-facts">
+                        <tr>
+                            <th>Nutriente</th>
+                            <th>Por 100g</th>
+                        </tr>
+                        <tr>
+                            <td>Calorías</td>
+                            <td>130 kcal</td>
+                        </tr>
+                        <tr>
+                            <td>Proteínas</td>
+                            <td>2.7 g</td>
+                        </tr>
+                        <tr>
+                            <td>Carbohidratos</td>
+                            <td>28 g</td>
+                        </tr>
+                        <tr>
+                            <td>Grasas</td>
+                            <td>0.3 g</td>
+                        </tr>
+                        <tr>
+                            <td>Fibra</td>
+                            <td>0.4 g</td>
+                        </tr>
+                        <tr>
+                            <td>Índice glucémico</td>
+                            <td class="tag high">Alto</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="comparator-item">
+                    <h3 class="comparator-title">Arroz Integral</h3>
+                    <table class="nutrition-facts">
+                        <tr>
+                            <th>Nutriente</th>
+                            <th>Por 100g</th>
+                        </tr>
+                        <tr>
+                            <td>Calorías</td>
+                            <td>112 kcal</td>
+                        </tr>
+                        <tr>
+                            <td>Proteínas</td>
+                            <td>2.6 g</td>
+                        </tr>
+                        <tr>
+                            <td>Carbohidratos</td>
+                            <td>23 g</td>
+                        <tr>
+                            <td>Grasas</td>
+                            <td>0.9 g</td>
+                        </tr>
+                        <tr>
+                            <td>Fibra</td>
+                            <td>1.8 g</td>
+                        </tr>
+                        <tr>
+                            <td>Índice glucémico</td>
+                            <td class="tag medium">Medio</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="health-benefits">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Beneficios del Arroz Integral</h3>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <h4>Salud Cardiovascular</h4>
+                            <p>La fibra ayuda a reducir el colesterol y mejorar la salud del corazón</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-weight"></i>
+                        </div>
+                        <div>
+                            <h4>Control de Peso</h4>
+                            <p>Mayor saciedad debido al contenido de fibra, ayuda a controlar el apetito</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h4>Energía Sostenida</h4>
+                            <p>Liberación gradual de energía gracias al índice glucémico más bajo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn btn-outline">Comparar otros alimentos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consejos Prácticos -->
+    <section id="tips" style="background-color: #f0f7f0;">
+        <div class="container">
+            <h2 class="section-title">Consejos para una Alimentación Saludable</h2>
+            <p class="section-subtitle">Pequeños cambios que marcan una gran diferencia en tu salud y bienestar</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3 class="tip-title">Variedad de colores</h3>
+                    <p>Incluye frutas y verduras de diferentes colores para obtener una amplia gama de nutrientes.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-glass-whiskey"></i>
+                    </div>
+                    <h3 class="tip-title">Hidratación</h3>
+                    <p>Bebe al menos 2 litros de agua al día. La hidratación es clave para una buena salud.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 class="tip-title">Porciones adecuadas</h3>
+                    <p>Controla el tamaño de las porciones para mantener un equilibrio calórico adecuado.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="tip-title">Comida casera</h3>
+                    <p>Prepara tus comidas en casa para controlar mejor los ingredientes y su calidad.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="tip-title">Comer conscientemente</h3>
+                    <p>Tómate tu tiempo para comer, mastica bien y disfruta de cada bocado.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <h3 class="tip-title">Planificación</h3>
+                    <p>Planifica tus comidas semanales para evitar decisiones impulsivas poco saludables.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AlimentoConciencia</h3>
+                    <p>Tu guía práctica para una alimentación informada y saludable.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces útiles</h3>
+                    <ul>
+                        <li><a href="#alimentos">Base de alimentos</a></li>
+                        <li><a href="#calculadora">Calculadora nutricional</a></li>
+                        <li><a href="#comparador">Comparador</a></li>
+                        <li><a href="#tips">Consejos saludables</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Guía de etiquetado</a></li>
+                        <li><a href="#">Planificador de comidas</a></li>
+                        <li><a href="#">Recetas saludables</a></li>
+                        <li><a href="#">Blog de nutrición</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@alimentoconciencia.com</li>
+                        <li><i class="fas fa-phone"></i> +34 900 123 456</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Madrid, España</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 AlimentoConciencia. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Datos nutricionales de ejemplo
+        const foodData = {
+            aguacate: { calories: 160, protein: 2, carbs: 9, fat: 15, fiber: 7, sugar: 0.7 },
+            platano: { calories: 89, protein: 1.1, carbs: 23, fat: 0.3, fiber: 2.6, sugar: 12 },
+            manzana: { calories: 52, protein: 0.3, carbs: 14, fat: 0.2, fiber: 2.4, sugar: 10 },
+            espinacas: { calories: 23, protein: 2.9, carbs: 3.6, fat: 0.4, fiber: 2.2, sugar: 0.4 },
+            brocoli: { calories: 34, protein: 2.8, carbs: 7, fat: 0.4, fiber: 2.6, sugar: 1.7 },
+            zanahoria: { calories: 41, protein: 0.9, carbs: 10, fat: 0.2, fiber: 2.8, sugar: 4.7 },
+            salmon: { calories: 208, protein: 20, carbs: 0, fat: 13, fiber: 0, sugar: 0 },
+            pollo: { calories: 165, protein: 31, carbs: 0, fat: 3.6, fiber: 0, sugar: 0 },
+            lentejas: { calories: 116, protein: 9, carbs: 20, fat: 0.4, fiber: 8, sugar: 1.8 },
+            quinua: { calories: 120, protein: 4.4, carbs: 21, fat: 1.9, fiber: 2.8, sugar: 0.9 },
+            avena: { calories: 389, protein: 16.9, carbs: 66, fat: 6.9, fiber: 10.6, sugar: 0 },
+            "arroz-integral": { calories: 112, protein: 2.6, carbs: 23, fat: 0.9, fiber: 1.8, sugar: 0.4 },
+            yogur: { calories: 59, protein: 10, carbs: 3.6, fat: 0.4, fiber: 0, sugar: 3.2 },
+            almendras: { calories: 579, protein: 21, carbs: 22, fat: 50, fiber: 12.5, sugar: 3.9 },
+            huevos: { calories: 155, protein: 13, carbs: 1.1, fat: 11, fiber: 0, sugar: 1.1 }
+        };
+        
+        // Función para calcular nutrición
+        function calculateNutrition() {
+            const foodSelect = document.getElementById('food-select');
+            const quantityInput = document.getElementById('quantity');
+            const resultDiv = document.getElementById('result');
+            
+            const selectedFood = foodSelect.value;
+            const quantity = parseInt(quantityInput.value);
+            
+            if (!selectedFood || !quantity || quantity <= 0) {
+                alert('Por favor, selecciona un alimento y introduce una cantidad válida.');
+                return;
+            }
+            
+            const food = foodData[selectedFood];
+            const factor = quantity / 100;
+            
+            document.getElementById('calories').textContent = Math.round(food.calories * factor);
+            document.getElementById('protein').textContent = (food.protein * factor).toFixed(1) + 'g';
+            document.getElementById('carbs').textContent = (food.carbs * factor).toFixed(1) + 'g';
+            document.getElementById('fat').textContent = (food.fat * factor).toFixed(1) + 'g';
+            document.getElementById('fiber').textContent = (food.fiber * factor).toFixed(1) + 'g';
+            document.getElementById('sugar').textContent = (food.sugar * factor).toFixed(1) + 'g';
+            
+            resultDiv.style.display = 'block';
+        }
+        
+        // Filtrado de alimentos
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remover clase active de todos los botones
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Agregar clase active al botón clickeado
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const foodCards = document.querySelectorAll('.food-card');
+                
+                foodCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Navegación suave
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Menú móvil
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            const nav = document.querySelector('nav');
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        // Cargar más alimentos
+        document.getElementById('loadMore').addEventListener('click', function() {
+            alert('Funcionalidad de cargar más alimentos en desarrollo. Próximamente se agregarán más de 50 alimentos adicionales.');
+        });
+    </script>
+</body>
+</html>
